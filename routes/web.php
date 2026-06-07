@@ -1,24 +1,58 @@
 <?php
 
-use App\Livewire\Settings\Appearance;
-use App\Livewire\Settings\Password;
-use App\Livewire\Settings\Profile;
-use Illuminate\Support\Facades\Route;
+namespace App\Http\Controllers;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+use Illuminate\Http\Request;
 
-Route::get('dashboard', \App\Livewire\Dashboard::class)
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+class UserController extends Controller
+{
+    /**
+     * Menampilkan halaman beranda.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function beranda()
+    {
+        return view('user.beranda'); // Pastikan file view ini ada di resources/views/user/beranda.blade.php
+    }
 
-Route::middleware(['auth'])->group(function () {
-    Route::redirect('settings', 'settings/profile');
+    /**
+     * Menampilkan halaman produk.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function produk()
+    {
+        return view('user.produk'); // Pastikan file view ini ada di resources/views/user/produk.blade.php
+    }
 
-    Route::get('settings/profile', Profile::class)->name('settings.profile');
-    Route::get('settings/password', Password::class)->name('settings.password');
-    Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
-});
+    /**
+     * Menampilkan halaman tentang.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function tentang()
+    {
+        return view('user.tentang'); // Pastikan file view ini ada di resources/views/user/tentang.blade.php
+    }
 
-require __DIR__ . '/auth.php';
+    /**
+     * Menampilkan halaman testimoni.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function testimoni()
+    {
+        return view('user.testimoni'); // Pastikan file view ini ada di resources/views/user/testimoni.blade.php
+    }
+
+    /**
+     * Menampilkan halaman kontak.
+     *
+     * @return \Illuminate\View\View
+     */
+    public function kontak()
+    {
+        return view('user.kontak'); // Pastikan file view ini ada di resources/views/user/kontak.blade.php
+    }
+}
